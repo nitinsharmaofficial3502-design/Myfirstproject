@@ -1,0 +1,1923 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Ayurvedic Consultation - LifeCare Ayurvedics</title>
+
+<!-- CSS Libraries -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+
+<style>
+  :root {
+    --light-pink: #ffeef8;
+    --light-mint: #e8f5e9;
+    --light-blue: #f0f9ff;
+    --light-lavender: #f8f4ff;
+    --text-dark: #212529;
+    --text-muted: #495057;
+    --primary-gradient: linear-gradient(135deg, #f8d7da, #ffc1cc);
+    --secondary-gradient: linear-gradient(135deg, #d1ecf1, #b8e6d1);
+    --accent-gradient: linear-gradient(135deg, #cce7ff, #e7f3ff);
+    --success-gradient: linear-gradient(135deg, #d4edda, #c3e6cb);
+  }
+
+  body {
+    background: linear-gradient(135deg, #fafafa 0%, var(--light-lavender) 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .hero-consultation {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffeef8 0%, #e8f5e9 25%, #f0f9ff 50%, #f8f4ff 75%);
+  }
+  .hero-consultation::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle at 25px 25px, rgba(248, 215, 218, 0.3) 0%, transparent 50%), radial-gradient(circle at 75px 75px, rgba(184, 230, 209, 0.3) 0%, transparent 50%);
+    background-size: 100px 100px;
+    animation: floatBg 20s ease-in-out infinite;
+    z-index: 0;
+  }
+  @keyframes floatBg {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 100px 100px, -100px -100px; }
+  }
+
+  .consultation-container {
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 40px;
+    margin-top: -100px;
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10;
+  }
+
+  .form-container {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+    padding: 40px;
+    border: 2px solid rgba(248, 215, 218, 0.3);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  }
+
+  .form-control {
+    background: var(--light-blue);
+    border: 2px solid rgba(204, 231, 255, 0.5);
+    border-radius: 15px;
+    padding: 15px 20px;
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .form-control:focus {
+    background: #fff;
+    border-color: #1a5f3f;
+    box-shadow: 0 0 20px rgba(26, 95, 63, 0.2);
+    outline: none;
+  }
+
+  .form-select {
+    background: var(--light-mint);
+    border: 2px solid rgba(184, 230, 209, 0.5);
+    border-radius: 15px;
+    padding: 15px 20px;
+    color: var(--text-dark);
+    font-weight: 500;
+  }
+  .form-select:focus {
+    background: #fff;
+    border-color: #1a5f3f;
+    box-shadow: 0 0 20px rgba(26, 95, 63, 0.2);
+    outline: none;
+  }
+
+  textarea.form-control {
+    background: var(--light-lavender);
+    border: 2px solid rgba(230, 230, 250, 0.5);
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .form-label {
+    color: var(--text-dark);
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+
+  .required {
+    color: #dc3545;
+  }
+
+  .btn-submit {
+    background: var(--primary-gradient);
+    border: 2px solid #f8d7da;
+    color: white;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 15px 40px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(248, 215, 218, 0.4);
+  }
+  .btn-submit:hover {
+    background: linear-gradient(135deg, #f5c2c7, #ffb3ba);
+    border-color: #f5c2c7;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(248, 215, 218, 0.6);
+  }
+
+  .info-card {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    border: 2px solid rgba(248, 215, 218, 0.3);
+    margin-bottom: 25px;
+    transition: all 0.3s ease;
+  }
+  .info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  }
+  .info-card.mint {
+    border-color: rgba(184, 230, 209, 0.3);
+    background: linear-gradient(135deg, var(--light-mint) 10%, rgba(255,255,255,0.9) 100%);
+  }
+  .info-card.blue {
+    border-color: rgba(204, 231, 255, 0.3);
+    background: linear-gradient(135deg, var(--light-blue) 10%, rgba(255,255,255,0.9) 100%);
+  }
+  .info-card.lavender {
+    border-color: rgba(230, 230, 250, 0.3);
+    background: linear-gradient(135deg, var(--light-lavender) 10%, rgba(255,255,255,0.9) 100%);
+  }
+
+  .doctor-profile {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    border: 2px solid rgba(248, 215, 218, 0.3);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .doctor-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--primary-gradient);
+    margin-bottom: 20px;
+  }
+
+  .features-list .feature-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px 0;
+  }
+  .features-list .feature-item i {
+    color: #1a5f3f;
+    font-size: 1.5rem;
+    margin-right: 15px;
+    width: 30px;
+  }
+
+  .consultation-type {
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(248, 215, 218, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 15px;
+    position: relative;
+    user-select: none;
+  }
+  .consultation-type:hover {
+    background: var(--primary-gradient);
+    border-color: #f8d7da;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(248, 215, 218, 0.4);
+  }
+  .consultation-type input[type="radio"] {
+    display: none;
+  }
+  .consultation-type input[type="radio"]:checked + label {
+    background: var(--primary-gradient);
+    border-color: #f8d7da;
+    color: white;
+  }
+
+  /* Accordion item border & radius */
+  .accordion-item {
+    border-radius: 15px;
+    border: 2px solid rgba(184, 230, 209, 0.3);
+    margin-bottom: 15px;
+  }
+
+  .btn-close {
+    border-radius: 50%;
+  }
+
+</style>
+
+</head>
+<body>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+<style>
+/* Base Navbar Styles */
+.navbar-area {
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.navbar {
+    padding: 25px 50px;
+    background-color: #fff;
+    min-height: 120px;
+}
+
+.container-fluid {
+    max-width: 1600px;
+}
+
+.logo-wrapper img {
+    height: 70px;
+    width: auto;
+}
+
+.navbar-nav {
+    gap: 40px;
+}
+
+.navbar-nav .nav-item {
+    position: relative;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 700;
+    font-size: 19px;
+    color: #333;
+    padding: 20px 0;
+    transition: all 0.3s ease;
+    letter-spacing: 0.8px;
+    position: relative;
+    text-decoration: none !important;
+    border-bottom: none !important;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus,
+.navbar-nav .nav-link.active {
+    color: #1a5f3f;
+    text-shadow: 0 2px 4px rgba(26, 95, 63, 0.2);
+}
+
+.navbar-nav .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    min-width: 300px;
+    padding: 25px 0;
+    z-index: 1000;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-item:hover .dropdown-menu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #f5f5f5;
+    text-decoration: none !important;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #1a5f3f;
+    padding-left: 35px;
+    box-shadow: inset 4px 0 0 #1a5f3f;
+    text-decoration: none !important;
+}
+
+.dropdown-item i {
+    font-size: 18px;
+    width: 22px;
+}
+
+.quiz-btn {
+    background: #fff;
+    color: #1a5f3f;
+    border: 2px solid #1a5f3f;
+    padding: 16px 32px;
+    border-radius: 35px;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    text-transform: none;
+    box-shadow: 0 4px 15px rgba(26, 95, 63, 0.2);
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.quiz-btn:hover {
+    background: linear-gradient(135deg, #1a5f3f 0%, #2d8f5f 100%);
+    color: white !important;
+}
+
+.quiz-btn i {
+    font-size: 20px;
+}
+
+.icon-btn {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    font-size: 26px;
+    color: #333;
+    cursor: pointer;
+    padding: 14px;
+    position: relative;
+    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-decoration: none;
+}
+
+.icon-btn:hover {
+    color: #1a5f3f;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(26, 95, 63, 0.2);
+}
+
+.icon-btn.whatsapp {
+    background: #f0f9f4;
+    color: #25d366;
+    border-color: #c3f0ca;
+}
+
+.icon-btn.whatsapp:hover {
+    color: #20ba5a;
+    background: #e8f5e8;
+    border-color: #25d366;
+}
+
+.icon-btn.user-account {
+    background: #f0f4ff;
+    color: #1a5f3f;
+    border-color: #d0e0ff;
+}
+
+.icon-btn.user-account:hover {
+    background: #e8f0ff;
+    color: #0f4a2f;
+    border-color: #1a5f3f;
+}
+
+.cart-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: #ff4444;
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 7px;
+    border-radius: 12px;
+    min-width: 18px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(255, 68, 68, 0.3);
+}
+
+.no-caret::after {
+    display: none !important;
+}
+
+/* Icon Group Container */
+.icon-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 24px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 20px;
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 991.98px) {
+    .navbar {
+        padding: 15px 20px;
+        min-height: 70px;
+    }
+
+    .logo-wrapper img {
+        height: 45px;
+    }
+
+    .navbar-toggler {
+        border: 1px solid #1a5f3f;
+        padding: 8px 12px;
+        font-size: 20px;
+    }
+
+    .navbar-toggler:focus {
+        box-shadow: 0 0 0 0.2rem rgba(26, 95, 63, 0.25);
+    }
+
+    .navbar-collapse {
+        background: #fff;
+        margin-top: 15px;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .navbar-nav {
+        gap: 0;
+    }
+
+    .navbar-nav .nav-item {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .navbar-nav .nav-item:last-child {
+        border-bottom: none;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 15px;
+        padding: 12px 0;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+    }
+
+    /* Mobile Dropdown Styles */
+    .navbar-nav .dropdown-menu {
+        position: static;
+        display: none;
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+        min-width: auto;
+        padding: 0 0 0 20px;
+        background: #f8f9fa;
+        margin-top: 8px;
+        margin-bottom: 8px;
+    }
+
+    .navbar-nav .nav-item.show .dropdown-menu {
+        display: block;
+        opacity: 1;
+        transform: none;
+    }
+
+    .dropdown-item {
+        padding: 10px 15px;
+        font-size: 14px;
+        font-weight: 500;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    .dropdown-item:hover {
+        padding-left: 20px;
+    }
+
+    .dropdown-item i {
+        font-size: 16px;
+        width: 20px;
+    }
+
+    /* Mobile Icon Buttons */
+    .icon-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+        padding: 10px;
+    }
+
+    .cart-badge {
+        top: 2px;
+        right: 2px;
+        font-size: 10px;
+        padding: 3px 6px;
+        min-width: 16px;
+    }
+
+    /* Mobile Icon Group */
+    .icon-group {
+        margin-left: 0;
+        gap: 10px;
+        justify-content: space-around;
+        width: 100%;
+        padding: 12px 0;
+        border-top: 1px solid #e9ecef;
+        border-bottom: 1px solid #e9ecef;
+    }
+
+    /* Mobile Quiz Button */
+    .mobile-quiz-section {
+        padding: 15px 0 5px;
+        border-top: 1px solid #e9ecef;
+    }
+
+    .mobile-quiz-btn {
+        background: linear-gradient(135deg, #1a5f3f 0%, #2d8f5f 100%);
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(26, 95, 63, 0.3);
+    }
+
+    .mobile-quiz-btn:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(26, 95, 63, 0.4);
+    }
+
+    .mobile-quiz-btn i {
+        font-size: 18px;
+    }
+
+    /* Hide desktop actions on mobile */
+    .header-actions {
+        display: none !important;
+    }
+}
+
+/* Tablet Responsive (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .navbar {
+        padding: 18px 30px;
+        min-height: 80px;
+    }
+
+    .logo-wrapper img {
+        height: 55px;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 16px;
+        padding: 14px 0;
+    }
+}
+
+/* Small Mobile (max 576px) */
+@media (max-width: 575.98px) {
+    .navbar {
+        padding: 12px 15px;
+        min-height: 65px;
+    }
+
+    .logo-wrapper img {
+        height: 40px;
+    }
+
+    .navbar-toggler {
+        padding: 6px 10px;
+        font-size: 18px;
+    }
+
+    .navbar-collapse {
+        margin-top: 12px;
+        padding: 12px;
+    }
+
+    .navbar-nav .nav-link {
+        font-size: 14px;
+        padding: 10px 0;
+    }
+
+    .dropdown-item {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .icon-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+        padding: 8px;
+    }
+
+    .mobile-quiz-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .quiz-btn {
+        padding: 12px 24px;
+        font-size: 15px;
+    }
+
+    .icon-group {
+        gap: 8px;
+    }
+}
+</style>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Search overlay
+    const searchBtns = document.querySelectorAll('#searchBtnDesktop, #searchBtnMobile');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const searchCloseBtn = document.getElementById('searchCloseBtn');
+    const searchInput = document.getElementById('searchInput');
+
+    if (searchOverlay && searchCloseBtn && searchInput) {
+        searchBtns.forEach(btn => {
+            btn.addEventListener('click', function () {
+                searchOverlay.classList.add('show');
+                document.body.style.overflow = 'hidden';
+                setTimeout(() => searchInput.focus(), 300);
+            });
+        });
+
+        searchCloseBtn.addEventListener('click', () => {
+            searchOverlay.classList.remove('show');
+            document.body.style.overflow = '';
+        });
+
+        searchOverlay.addEventListener('click', e => {
+            if (e.target === searchOverlay) {
+                searchOverlay.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+});
+</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1560050025178508');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1560050025178508&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- Hero Section -->
+<section class="hero-consultation position-relative d-flex align-items-center px-4">
+  <div class="container text-center position-relative" style="z-index: 2;">
+    <div class="badge bg-white text-dark px-4 py-2 rounded-pill shadow-lg mb-4" data-aos="fade-down">
+      <i class='bx bx-user-check me-2 text-success'></i> <span class="fw-bold">Free Ayurvedic Consultations</span>
+    </div>
+    <h1 class="display-4 fw-bold mb-4" data-aos="fade-up" data-aos-delay="200">
+      Get Expert Ayurvedic <span style="background: var(--primary-gradient); background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent;">Consultations</span>
+    </h1>
+    <p class="fs-4 mb-5 text-muted" data-aos="fade-up" data-aos-delay="300">
+      Book your FREE 30-minute consultation with our certified Ayurvedic doctors
+    </p>
+    <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="400">
+      <div class="col-4 col-md-2 text-center mb-3 mb-md-0">
+        <h2 class="fw-bold text-success">1000</h2>
+        <small class="text-muted">Happy Patients</small>
+      </div>
+      <div class="col-4 col-md-2 text-center mb-3 mb-md-0">
+        <h2 class="fw-bold text-success">15</h2>
+        <small class="text-muted">Expert Doctors</small>
+      </div>
+      <div class="col-4 col-md-2 text-center mb-3 mb-md-0">
+        <h2 class="fw-bold text-success">98%</h2>
+        <small class="text-muted">Success Rates</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<section class="py-5">
+  <div class="container">
+    <div class="consultation-container p-5" data-aos="fade-up">
+
+      <!-- Alert messages area - display dynamically -->
+      <div id="alertMessageArea"></div>
+
+      <div class="row g-5">
+        <!-- Consultation Form -->
+        <div class="col-lg-8">
+          <div class="form-container" data-aos="fade-right">
+            <h2 class="h3 fw-bold text-dark mb-4">Book Your Free Consultation</h2>
+            <form method="POST" action="consultation.php" id="consultationForm" novalidate>
+              <div class="row g-4">
+                <!-- Personal Information -->
+                <div class="col-12">
+                  <h5 class="fw-bold text-dark mb-3">Personal Information</h5>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="name" class="form-label">Full Name <span class="required">*</span></label>
+                  <input type="text" class="form-control" id="name" name="name" required placeholder="Enter your full name" />
+                  <div class="invalid-feedback">Please enter your full name.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email" class="form-label">Email Address <span class="required">*</span></label>
+                  <input type="email" class="form-control" id="email" name="email" required placeholder="youremail@example.com" />
+                  <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="phone" class="form-label">Phone Number <span class="required">*</span></label>
+                  <input type="tel" class="form-control" id="phone" name="phone" required placeholder="91 9876543210" pattern="[0-9]{10,15}" />
+                  <div class="invalid-feedback">Please enter a valid phone number.</div>
+                </div>
+
+                <div class="col-md-3">
+                  <label for="age" class="form-label">Age</label>
+                  <input type="number" class="form-control" id="age" name="age" min="1" max="120" placeholder="25" />
+                </div>
+
+                <div class="col-md-3">
+                  <label for="gender" class="form-label">Gender</label>
+                  <select class="form-select" id="gender" name="gender" >
+                    <option value="" selected>Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <!-- Consultation Details -->
+                <div class="col-12 mt-4">
+                  <h5 class="fw-bold text-dark mb-3">Consultation Details</h5>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">Consultation Type</label>
+                  <div class="row g-3">
+                    <div class="col-md-4">
+                      <div class="consultation-type" tabindex="0">
+                        <input type="radio" id="general" name="consultationtype" value="general" required />
+                        <label for="general" class="d-block">
+                          <i class='bx bx-user-voice fs-2 mb-2 d-block'></i>
+                          <strong>General Consultation</strong><br/>
+                          <small class="text-muted">Health checkup advices</small>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="consultation-type" tabindex="0">
+                        <input type="radio" id="diabetes" name="consultationtype" value="diabetesmanagement" required />
+                        <label for="diabetes" class="d-block">
+                          <i class='bx bx-test-tube fs-2 mb-2 d-block'></i>
+                          <strong>Diabetes Management</strong><br/>
+                          <small class="text-muted">Blood sugar control</small>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-md-4">
+                      <div class="consultation-type" tabindex="0">
+                        <input type="radio" id="weight" name="consultationtype" value="weightmanagement" required />
+                        <label for="weight" class="d-block">
+                          <i class='bx bx-dumbbell fs-2 mb-2 d-block'></i>
+                          <strong>Weight Management</strong><br/>
+                          <small class="text-muted">Weight loss/gain</small>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="invalid-feedback d-block" id="consultationtypeFeedback" style="display:none;">Please select a consultation type.</div>
+                </div>
+
+                <div class="col-md-6 mt-3">
+                  <label for="preferreddate" class="form-label">Preferred Date <span class="required">*</span></label>
+                  <input type="date" class="form-control" id="preferreddate" name="preferreddate" required />
+                  <div class="invalid-feedback">Please select a preferred date.</div>
+                </div>
+
+                <div class="col-md-6 mt-3">
+                  <label for="preferredtime" class="form-label">Preferred Time</label>
+                  <select class="form-select" id="preferredtime" name="preferredtime">
+                    <option value="">Select Time</option>
+                    <option value="0900">9:00 AM</option>
+                    <option value="1000">10:00 AM</option>
+                    <option value="1100">11:00 AM</option>
+                    <option value="1400">2:00 PM</option>
+                    <option value="1500">3:00 PM</option>
+                    <option value="1600">4:00 PM</option>
+                    <option value="1700">5:00 PM</option>
+                    <option value="1800">6:00 PM</option>
+                  </select>
+                </div>
+
+                <!-- Health Information -->
+                <div class="col-12 mt-4">
+                  <h5 class="fw-bold text-dark mb-3">Health Information</h5>
+                </div>
+                <div class="col-12">
+                  <label for="healthconcerns" class="form-label">Health Concerns</label>
+                  <textarea class="form-control" id="healthconcerns" name="healthconcerns" placeholder="Please describe your health concerns, symptoms, or what you'd like to discuss..."></textarea>
+                </div>
+
+                <div class="col-12">
+                  <label for="currentmedications" class="form-label">Current Medications</label>
+                  <textarea class="form-control" id="currentmedications" name="currentmedications" placeholder="List any medications, supplements, or treatments you're currently taking..."></textarea>
+                </div>
+
+                <div class="col-12">
+                  <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-submit">
+                      <i class='bx bx-calendar-plus me-2'></i> Book My Free Consultation
+                    </button>
+                  </div>
+                  <p class="text-center text-muted small mt-3">Free consultation - 30 minutes. We'll call you to confirm.</p>
+                </div>
+
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+
+          <!-- Doctor Profile -->
+          <div class="doctor-profile mb-4" data-aos="fade-left" data-aos-delay="200">
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&w=300&h=300&fit=crop" alt="Dr. Smriti Budhwar" class="doctor-image" />
+            <h5 class="fw-bold text-dark">Dr. Smriti Budhwar</h5>
+            <p class="text-muted small mb-3">BAMS, MD Ayurveda<br />15 Years Experience</p>
+            <div class="d-flex justify-content-center gap-2 mb-3">
+              <span class="badge" style="background: var(--primary-gradient);">4.9 Rating</span>
+              <span class="badge" style="background: var(--secondary-gradient);">1000 Patients</span>
+            </div>
+          </div>
+
+          <!-- What to Expect -->
+          <div class="info-card mint" data-aos="fade-left" data-aos-delay="300">
+            <h5 class="fw-bold text-dark mb-3"><i class='bx bx-info-circle me-2'></i>What to Expect</h5>
+            <div class="features-list">
+              <div class="feature-item">
+                <i class='bx bx-time'></i><span>30-minute detailed consultation</span>
+              </div>
+              <div class="feature-item">
+                <i class='bx bx-user-check'></i><span>Personalized health assessment</span>
+              </div>
+              <div class="feature-item">
+                <i class='bx bx-leaf'></i><span>Natural treatment recommendations</span>
+              </div>
+              <div class="feature-item">
+                <i class='bx bx-food-menu'></i><span>Diet & lifestyle guidance</span>
+              </div>
+              <div class="feature-item">
+                <i class='bx bx-phone'></i><span>Follow-up support</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Why Choose Us -->
+          <div class="info-card blue" data-aos="fade-left" data-aos-delay="400">
+            <h5 class="fw-bold text-dark mb-3"><i class='bx bx-heart me-2'></i>Why Choose LifeCare?</h5>
+            <ul class="list-unstyled">
+              <li class="mb-2"><i class='bx bx-check-circle text-success me-2'></i>Certified Ayurvedic Doctors</li>
+              <li class="mb-2"><i class='bx bx-check-circle text-success me-2'></i>100% Online Consultation</li>
+              <li class="mb-2"><i class='bx bx-check-circle text-success me-2'></i>Personalized Treatment Plans</li>
+              <li class="mb-2"><i class='bx bx-check-circle text-success me-2'></i>Complete Privacy & Security</li>
+              <li class="mb-2"><i class='bx bx-check-circle text-success me-2'></i>Absolutely FREE First Consultation</li>
+            </ul>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="info-card lavender" data-aos="fade-left" data-aos-delay="500">
+            <h5 class="fw-bold text-dark mb-3"><i class='bx bx-phone me-2'></i>Need Help?</h5>
+            <p class="mb-3">Have questions? Our team is here to help!</p>
+            <div class="d-grid gap-2">
+              <a href="tel:+917303732549" class="btn btn-outline-success rounded-pill"><i class='bx bx-phone me-2'></i>Call 91 7303-732-549</a>
+              <a href="https://wa.me/917303732549" target="_blank" class="btn btn-outline-success rounded-pill"><i class='bx bxl-whatsapp me-2'></i>WhatsApp Chat</a>
+              <a href="mailto:info@lifecareayurvedics.com" class="btn btn-outline-success rounded-pill"><i class='bx bx-envelope me-2'></i>Email Support</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5" style="background: var(--light-mint);">
+  <div class="container">
+    <div class="text-center mb-5" data-aos="fade-up">
+      <h2 class="display-6 fw-bold text-dark mb-3">Frequently Asked Questions</h2>
+      <p class="fs-5 text-muted">Get answers to common questions about our consultation service</p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="accordion" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faq1-header">
+              <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                Is the consultation really free?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1-header" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes! Your first 30-minute consultation is completely FREE. We believe everyone deserves access to quality healthcare guidance.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faq2-header">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                How does the online consultation work?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2-header" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                After booking, our team will call you within 2 hours to confirm your appointment. The consultation will be conducted via phone or video call at your preferred time.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faq3-header">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                How long does the consultation last?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3-header" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Each consultation session lasts approximately 30 minutes, giving our doctors enough time to understand your concerns and provide personalized recommendations.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="faq4-header">
+              <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                Will I get a treatment plan?
+              </button>
+            </h2>
+            <div id="faq4" class="accordion-collapse collapse" aria-labelledby="faq4-header" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">
+                Yes! Based on your consultation, our doctors will provide personalized recommendations including diet suggestions, lifestyle changes, and if needed, herbal medicine recommendations.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({duration: 800, once: true, offset: 100});
+</script>
+
+<script>
+// Form validation
+(() => {
+  'use strict';
+  const form = document.getElementById('consultationForm');
+  const consultationTypeInputs = form.querySelectorAll('input[name="consultationtype"]');
+  const consultationTypeFeedback = document.getElementById('consultationtypeFeedback');
+  form.addEventListener('submit', function(event) {
+    let valid = true;
+
+    if (!form.checkValidity()) {
+      valid = false;
+    }
+    // Check consultation type separately since it's a radio group custom styling
+    let consultationTypeChecked = false;
+    consultationTypeInputs.forEach(input => {
+      if(input.checked) consultationTypeChecked = true;
+    });
+    if(!consultationTypeChecked){
+      consultationTypeFeedback.style.display = 'block';
+      valid = false;
+    } else {
+      consultationTypeFeedback.style.display = 'none';
+    }
+
+    if (!valid) {
+      event.preventDefault();
+      event.stopPropagation();
+      form.classList.add('was-validated');
+    }
+  }, false);
+
+  // Consultation type label toggle background on radio change
+  consultationTypeInputs.forEach(input => {
+    input.addEventListener('change', function() {
+      // Remove all selected styling
+      document.querySelectorAll('.consultation-type').forEach(div => {
+        div.style.background = 'rgba(255, 255, 255, 0.8)';
+        div.style.color = 'var(--text-dark)';
+      });
+      // Highlight selected label
+      if(this.checked){
+        const label = this.nextElementSibling;
+        label.parentElement.style.background = 'var(--primary-gradient)';
+        label.parentElement.style.color = 'white';
+      }
+    });
+  });
+})();
+</script>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Reviews</title>
+
+  <!-- Boxicons + Owl CSS -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+  <!-- Bootstrap (optional) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <style>
+  .testimonial-area-light {
+    background: linear-gradient(135deg, #f8f9ff 0%, #ffffff 100%);
+    padding: 60px 0;
+    position: relative;
+    border-top: 1px solid rgba(26, 95, 63, 0.1);
+    border-bottom: 1px solid rgba(26, 95, 63, 0.1);
+    overflow: hidden;
+  }
+  .testimonial-area-light::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -25%;
+    width: 150%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(26, 95, 63, 0.07), transparent 70%);
+    animation: floatBubbles 20s linear infinite;
+    z-index: 0;
+  }
+  @keyframes floatBubbles {
+    0% { transform: translateY(0) translateX(0);}
+    50% { transform: translateY(-20px) translateX(10px);}
+    100% { transform: translateY(0) translateX(0);}
+  }
+  .testimonial-area-light .container { position: relative; z-index: 2; }
+  .testimonial-header-light { text-align:center; margin-bottom:40px; }
+  .testimonial-badge-light {
+    display:inline-flex; align-items:center; gap:8px;
+    background:white; color:#1a5f3f; padding:8px 20px;
+    border-radius:25px; font-weight:600; font-size:0.9rem;
+    margin-bottom:15px; border:2px solid rgba(26,95,63,0.1);
+    box-shadow:0 4px 15px rgba(26,95,63,0.08);
+  }
+  .testimonial-header-light h3 {
+    font-size:2.2rem; font-weight:700; color:#1a1a1a;
+    margin-bottom:10px; line-height:1.3;
+  }
+  .testimonial-header-light p {
+    font-size:1.1rem; color:#666; max-width:600px;
+    margin:0 auto; line-height:1.5;
+  }
+  .rating-summary-light {
+    text-align:center; margin:25px 0; padding:20px;
+    background:white; border-radius:15px;
+    border:1px solid rgba(26,95,63,0.1);
+    box-shadow:0 8px 25px rgba(26,95,63,0.06);
+    display:inline-block;
+  }
+  .rating-number-light {
+    font-size:2.2rem; font-weight:800; color:#1a5f3f; margin-bottom:5px;
+  }
+  .rating-stars-light { font-size:1.2rem; color:#f39c12; margin-bottom:5px; }
+  .rating-text-light { color:#666; font-size:0.9rem; }
+
+  .testimonial-box-light {
+    background:white; padding:30px 25px; border-radius:20px;
+    box-shadow:0 8px 30px rgba(26,95,63,0.08);
+    height:100%; color:#333; transition:all 0.4s ease;
+    border:1px solid rgba(26,95,63,0.08); position:relative;
+    cursor:pointer; z-index:1;
+  }
+  .testimonial-box-light:hover {
+    transform:scale(1.05) translateY(-10px);
+    box-shadow:0 20px 40px rgba(26,95,63,0.19);
+    border-color:rgba(26,95,63,0.25);
+  }
+  .quote-icon-light {
+    position:absolute; top:15px; right:20px;
+    font-size:2rem; color:rgba(26,95,63,0.1);
+  }
+  .review-text-light {
+    font-size:1rem; line-height:1.6; color:#555;
+    margin-bottom:20px; font-style:italic;
+  }
+  .stars-light { display:flex; gap:2px; margin:15px 0; }
+  .stars-light i { color:#ddd; font-size:16px; transition:color 0.5s ease; }
+  .stars-light i.filled { color:#ffbb33; }
+  .author-info-light { display:flex; align-items:center; gap:15px; margin-top:20px; }
+  .author-avatar-light {
+    width:45px; height:45px;
+    background:linear-gradient(135deg,#e8f4f8 0%,#f0f8f0 100%);
+    border:2px solid rgba(26,95,63,0.15); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.3rem; color:#1a5f3f; transition:all 0.3s ease;
+  }
+  .testimonial-box-light:hover .author-avatar-light {
+    background:linear-gradient(135deg,#1a5f3f 0%,#2d8f5f 100%);
+    color:white; transform:scale(1.05);
+  }
+  .author-details-light h6 {
+    margin:0; font-size:1rem; font-weight:600; color:#1a1a1a; margin-bottom:3px;
+  }
+  .product-badge-light {
+    position:absolute; top:15px; left:20px;
+    background:linear-gradient(135deg,#e8f4f8 0%,#f0f8f0 100%);
+    color:#1a5f3f; padding:5px 12px; border-radius:15px;
+    font-size:0.75rem; font-weight:600;
+    border:1px solid rgba(26,95,63,0.2);
+  }
+  .verified-badge-light {
+    background:linear-gradient(135deg,#e8f8f5 0%,#f0fdf4 100%);
+    color:#16a085; padding:4px 10px; border-radius:12px;
+    font-size:0.75rem; font-weight:600;
+    display:inline-flex; align-items:center; gap:4px;
+    margin-top:8px; border:1px solid rgba(22,160,133,0.2);
+  }
+  .testimonial-nav-light { text-align:center; margin-top:35px; }
+  .nav-btn-light {
+    background:#1a5f3f; border:none; color:#fff;
+    width:40px; height:40px; border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center;
+    margin:0 8px; font-size:1.1rem; cursor:pointer;
+    transition:all 0.3s ease;
+    box-shadow:0 4px 15px rgba(26,95,63,0.3);
+  }
+  .nav-btn-light:hover {
+    background:#14522e;
+    box-shadow:0 6px 20px rgba(20,68,19,0.6);
+    transform:scale(1.1);
+  }
+
+  .stars label {
+    color:#ddd;
+    cursor:pointer;
+    transition:color 0.3s ease;
+  }
+  .stars label:hover,
+  .stars label:hover ~ label,
+  .stars input:checked ~ label {
+    color:#ffc107;
+  }
+
+  @media (max-width:768px){
+    .testimonial-area-light{padding:40px 0;}
+    .testimonial-header-light h3{font-size:1.8rem;}
+    .testimonial-box-light{padding:25px 20px; margin-bottom:20px;}
+  }
+  @media (max-width:480px){
+    .testimonial-box-light{padding:20px 15px;}
+    .quote-icon-light{font-size:1.5rem;}
+    .testimonial-header-light h3{font-size:1.6rem;}
+  }
+  </style>
+</head>
+<body>
+
+<section class="testimonial-area-light">
+  <div class="container">
+    <div class="testimonial-header-light">
+      <div class="testimonial-badge-light">
+        <i class='bx bx-heart'></i>
+        <span>Customer Reviews</span>
+      </div>
+      <h3>What Our Customers Say</h3>
+      <p>Real stories from people who chose LifeCare Ayurvedics</p>
+    </div>
+
+    <div class="text-center">
+      <div class="rating-summary-light">
+        <div class="rating-number-light">4.8</div>
+        <div class="rating-stars-light">
+          <i class='bx bxs-star'></i>
+          <i class='bx bxs-star'></i>
+          <i class='bx bxs-star'></i>
+          <i class='bx bxs-star'></i>
+          <i class='bx bxs-star'></i>
+        </div>
+        <div class="rating-text-light">500+ reviews</div>
+      </div>
+    </div>
+
+    <div class="testimonial-slides-light owl-carousel owl-theme">
+          </div>
+
+    <div class="testimonial-nav-light">
+      <button class="nav-btn-light prev-btn-light">
+        <i class='bx bx-chevron-left'></i>
+      </button>
+      <button class="nav-btn-light next-btn-light">
+        <i class='bx bx-chevron-right'></i>
+      </button>
+    </div>
+
+    <div id="reviews" class="mt-5">
+      <h5 class="text-center mb-3">Share Your Experience</h5>
+      <form action="" method="POST" class="mx-auto" style="max-width: 500px;">
+        <input type="hidden" name="product_id" value="0">
+
+        <div class="mb-3">
+          <label class="form-label">Your Name</label>
+          <input type="text" name="title" class="form-control" required>
+        </div>
+        
+
+        <div class="mb-3">
+  <label class="form-label">Select Product</label>
+  <select name="product_id" class="form-select" required>
+    <option value="">Choose product</option>
+          <option value="14"
+        >
+        🌿 Madhushanti Capsules      </option>
+      </select>
+</div>
+
+        <div class="mb-3">
+          <label class="form-label d-block">Your Rating</label>
+          <div class="stars" style="direction: rtl; display:flex; gap:6px; font-size:1.6rem;">
+            <input type="radio" name="rating" id="star5" value="5.0" required hidden>
+            <label for="star5">★</label>
+            <input type="radio" name="rating" id="star4" value="4.0" hidden>
+            <label for="star4">★</label>
+            <input type="radio" name="rating" id="star3" value="3.0" hidden>
+            <label for="star3">★</label>
+            <input type="radio" name="rating" id="star2" value="2.0" hidden>
+            <label for="star2">★</label>
+            <input type="radio" name="rating" id="star1" value="1.0" hidden>
+            <label for="star1">★</label>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Your Review</label>
+          <textarea name="review_text" rows="4" class="form-control" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">
+          Submit Review
+        </button>
+      </form>
+    </div>
+
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+<script>
+$(document).ready(function(){
+  var owlLight = $(".testimonial-slides-light").owlCarousel({
+    loop: true,
+    margin: 20,
+    autoplay: true,
+    autoplayTimeout: 4000,
+    smartSpeed: 600,
+    dots: true,
+    nav: false,
+    responsive: {
+      0: { items: 1 },
+      768: { items: 2 },
+      1200: { items: 3 }
+    }
+  });
+
+  $('.next-btn-light').click(function() {
+    owlLight.trigger('next.owl.carousel');
+  });
+  $('.prev-btn-light').click(function() {
+    owlLight.trigger('prev.owl.carousel');
+  });
+});
+</script>
+</body>
+</html>
+
+
+<!-- Go Top Button -->
+<div class="go-top">
+    <i class='bx bx-up-arrow-alt'></i>
+</div>
+
+<!-- Complete Footer Styles - Cleaned Up -->
+<style>
+/* Muditam Style Footer */
+.footer-area {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-area::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.02"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.02"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+    pointer-events: none;
+}
+
+/* Logo Styles */
+.footer-logo {
+    display: inline-block;
+}
+
+.footer-logo-img {
+    height: 60px;
+    width: auto;
+    max-width: 200px;
+    transition: all 0.3s ease;
+    filter: brightness(1.2) contrast(1.1);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.footer-logo:hover .footer-logo-img {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.footer-title {
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #1a5f3f, #2d8f5f);
+    border-radius: 2px;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-link {
+    color: #bbb;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding: 5px 0;
+    display: inline-block;
+    position: relative;
+}
+
+.footer-link:hover {
+    color: #1a5f3f;
+    transform: translateX(5px);
+}
+
+.footer-link::before {
+    content: '';
+    position: absolute;
+    left: -15px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 2px;
+    background: #1a5f3f;
+    transition: width 0.3s ease;
+}
+
+.footer-link:hover::before {
+    width: 10px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+}
+
+.social-links {
+    margin-top: 20px;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background: rgba(26, 95, 63, 0.1);
+    border: 2px solid rgba(26, 95, 63, 0.2);
+    border-radius: 50%;
+    color: #1a5f3f;
+    font-size: 20px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-link:hover {
+    background: #1a5f3f;
+    border-color: #1a5f3f;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(26, 95, 63, 0.3);
+}
+
+.newsletter-form .input-group {
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.newsletter-input {
+    border: 2px solid rgba(26, 95, 63, 0.2);
+    padding: 15px 20px;
+    font-size: 16px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 30px 0 0 30px;
+    border-right: none;
+}
+
+.newsletter-input::placeholder {
+    color: #bbb;
+}
+
+.newsletter-input:focus {
+    box-shadow: none;
+    border-color: #1a5f3f;
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+.newsletter-btn {
+    background: linear-gradient(135deg, #1a5f3f 0%, #2d8f5f 100%);
+    border: 2px solid #1a5f3f;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 0 30px 30px 0;
+    transition: all 0.3s ease;
+}
+
+.newsletter-btn:hover {
+    background: linear-gradient(135deg, #0f4a2f 0%, #1a5f3f 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(26, 95, 63, 0.3);
+    color: white;
+}
+
+/* Availability Section - Only Amazon & Tata 1mg */
+.availability-section {
+    margin-top: 25px;
+}
+
+.availability-section .row {
+    margin: 0;
+}
+
+.availability-section .col-6 {
+    padding: 0 8px;
+}
+
+.platform-item {
+    margin-bottom: 0;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.platform-item:hover {
+    transform: translateY(-2px);
+}
+
+.platform-link {
+    height: 100%;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.platform-link:hover {
+    background: rgba(26, 95, 63, 0.15);
+    border-color: rgba(26, 95, 63, 0.3);
+    transform: translateX(5px);
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(26, 95, 63, 0.2);
+}
+
+/* Platform Icons */
+.platform-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+/* Amazon Icon */
+.amazon-icon {
+    background: linear-gradient(135deg, #FF9900 0%, #FF6600 100%);
+    color: white;
+}
+
+.platform-link:hover .amazon-icon {
+    background: linear-gradient(135deg, #FF6600 0%, #FF4400 100%);
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(255, 153, 0, 0.3);
+}
+
+/* Tata 1mg Icon */
+.tata1mg-icon {
+    background: linear-gradient(135deg, #FF6F61 0%, #FF4757 100%);
+    color: white;
+}
+
+.platform-link:hover .tata1mg-icon {
+    background: linear-gradient(135deg, #FF4757 0%, #FF3742 100%);
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(255, 111, 97, 0.3);
+}
+
+.platform-name {
+    font-size: 14px;
+    margin-bottom: 2px;
+    display: block;
+}
+
+.platform-desc {
+    font-size: 11px;
+    opacity: 0.8;
+    color: #bbb;
+}
+
+.platform-link:hover .platform-name {
+    color: #fff;
+}
+
+.platform-link:hover .platform-desc {
+    color: #e0e0e0;
+}
+
+.payment-icon {
+    width: 40px;
+    height: 25px;
+    object-fit: contain;
+    margin: 0 5px;
+    background: white;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.go-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #1a5f3f 0%, #2d8f5f 100%);
+    color: white;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 999;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(26, 95, 63, 0.3);
+}
+
+.go-top:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(26, 95, 63, 0.4);
+}
+
+.form-result .text-success {
+    color: #1a5f3f !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .footer-area {
+        padding-top: 40px;
+    }
+    
+    .footer-logo-img {
+        height: 50px;
+        padding: 8px;
+    }
+    
+    .newsletter-input {
+        font-size: 14px;
+        padding: 12px 15px;
+    }
+    
+    .newsletter-btn {
+        padding: 12px 20px;
+    }
+    
+    .social-link {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .payment-methods {
+        margin-top: 15px;
+    }
+    
+    .platform-link {
+        padding: 10px 12px;
+    }
+    
+    .platform-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 18px;
+        margin-right: 12px !important;
+    }
+    
+    .platform-name {
+        font-size: 13px;
+    }
+    
+    .platform-desc {
+        font-size: 10px;
+    }
+}
+
+/* Very small screens - stack vertically */
+@media (max-width: 480px) {
+    .availability-section .col-6 {
+        flex: 0 0 100%;
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+    
+    .availability-section .platform-icon {
+        margin-right: 15px !important;
+    }
+}
+</style>
+
+<!-- Newsletter Ajax Script -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+$(document).ready(function () {
+    // Newsletter Form
+    $("#newsletterForm").submit(function (e) {
+        e.preventDefault();
+        var email = $("input[name='EMAIL']").val();
+        var submitBtn = $(this).find('button[type="submit"]');
+        var originalHtml = submitBtn.html();
+        
+        submitBtn.html('<i class="bx bx-loader-alt bx-spin"></i>');
+        $("#validator-newsletter").html("<span class='text-info'>Processing...</span>");
+
+        $.ajax({
+            url: "subscribe.php",
+            method: "POST",
+            data: { EMAIL: email },
+            dataType: "json",
+            success: function (response) {
+                if (response.status === "success") {
+                    $("#validator-newsletter").html("<span class='text-success'><i class='bx bx-check'></i> " + response.message + "</span>");
+                    $("#newsletterForm")[0].reset();
+                } else {
+                    $("#validator-newsletter").html("<span class='text-danger'><i class='bx bx-error'></i> " + response.message + "</span>");
+                }
+            },
+            error: function () {
+                $("#validator-newsletter").html("<span class='text-danger'><i class='bx bx-error'></i> Something went wrong. Please try again.</span>");
+            },
+            complete: function() {
+                submitBtn.html(originalHtml);
+            }
+        });
+    });
+
+    // Go Top Button
+    $(window).scroll(function() {
+        if ($(this).scrollTop() > 300) {
+            $('.go-top').fadeIn().css('display', 'flex');
+        } else {
+            $('.go-top').fadeOut();
+        }
+    });
+
+    $('.go-top').click(function() {
+        $('html, body').animate({
+            scrollTop: 0
+        }, 800);
+        return false;
+    });
+});
+</script>
+
+<!-- WhatsApp Chat Button with Text -->
+<style>
+.whatsapp-float {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25d366;
+  color: white;
+  font-weight: 500;
+  padding: 12px 18px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  z-index: 1000;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+  text-decoration: none;
+}
+.whatsapp-float:hover {
+  background-color: #1ebe57;
+  transform: scale(1.05);
+  color: white;
+}
+.whatsapp-float i {
+  font-size: 24px;
+}
+
+/* Optional: Mobile size tweak */
+@media (max-width: 576px) {
+  .whatsapp-float span {
+    display: none;
+  }
+}
+</style>
+
+<a href="https://wa.me/917303732549?text=Hello%21+I+have+a+question+about+your+LifeCare++Ayurvedic+products." class="whatsapp-float" target="_blank" aria-label="Chat with us on WhatsApp">
+  <i class='bx bxl-whatsapp'></i>
+  <span>Chat With Us</span>
+</a>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AOS JS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({duration: 800, once: true, offset: 100});
+</script>
+
+<script>
+// Form validation
+(() => {
+  'use strict';
+  const form = document.getElementById('consultationForm');
+  const consultationTypeInputs = form.querySelectorAll('input[name="consultationtype"]');
+  const consultationTypeFeedback = document.getElementById('consultationtypeFeedback');
+  form.addEventListener('submit', function(event) {
+    let valid = true;
+
+    if (!form.checkValidity()) {
+      valid = false;
+    }
+    // Check consultation type separately since it's a radio group custom styling
+    let consultationTypeChecked = false;
+    consultationTypeInputs.forEach(input => {
+      if(input.checked) consultationTypeChecked = true;
+    });
+    if(!consultationTypeChecked){
+      consultationTypeFeedback.style.display = 'block';
+      valid = false;
+    } else {
+      consultationTypeFeedback.style.display = 'none';
+    }
+
+    if (!valid) {
+      event.preventDefault();
+      event.stopPropagation();
+      form.classList.add('was-validated');
+    }
+  }, false);
+
+  // Consultation type label toggle background on radio change
+  consultationTypeInputs.forEach(input => {
+    input.addEventListener('change', function() {
+      // Remove all selected styling
+      document.querySelectorAll('.consultation-type').forEach(div => {
+        div.style.background = 'rgba(255, 255, 255, 0.8)';
+        div.style.color = 'var(--text-dark)';
+      });
+      // Highlight selected label
+      if(this.checked){
+        const label = this.nextElementSibling;
+        label.parentElement.style.background = 'var(--primary-gradient)';
+        label.parentElement.style.color = 'white';
+      }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
